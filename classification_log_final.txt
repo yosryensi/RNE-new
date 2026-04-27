@@ -1,0 +1,48 @@
+======================================================================
+  CLASSIFICATION LOG — FINAL (v6)
+  Run: 2026-04-27 12:25  |  Records: 4213
+======================================================================
+
+FINAL TAXONOMY (16 categories, data-driven):
+  Cité Olympique / Infrastructure Nationale
+  Fabrication / Production Sportive
+  Construction / Infrastructure Sportive
+  PromoSport / Paris Sportifs
+  Services d'Intermédiation Sportive
+  Analyse de Données Sportives
+  Salle de Sport / Centre Sportif
+  Commerce Sportif
+  Association Sportive
+  Événementiel / Promotion Sportive
+  Conseil / Coaching Sportif
+  Centre de Formation / Académie
+  Espace Loisirs / Bien-être
+  Discipline Sportive Spécifique
+  Non Sportif
+  Autre / Non Classifié
+
+PIPELINE
+  Layer 0  Exclusion           : 8
+  Layer 1  Keywords+Denomination: 2834
+  Layer 2  KNN (Sentence Trans.): 1204  flagged: 116
+  Layer 3  Manual corrections   : 96
+  Still flagged                 : 78
+
+  CV F1 (weighted): 0.927 ± 0.010
+
+FINAL DISTRIBUTION
+  Salle de Sport / Centre Sportif                       1997  (47.4%)
+  Commerce Sportif                                       855  (20.3%)
+  Association Sportive                                   589  (14.0%)
+  Discipline Sportive Spécifique                         267  (6.3%)
+  Espace Loisirs / Bien-être                             203  (4.8%)
+  Centre de Formation / Académie                         128  (3.0%)
+  Événementiel / Promotion Sportive                       64  (1.5%)
+  Construction / Infrastructure Sportive                  28  (0.7%)
+  Fabrication / Production Sportive                       25  (0.6%)
+  Conseil / Coaching Sportif                              24  (0.6%)
+  Non Sportif                                             12  (0.3%)
+  PromoSport / Paris Sportifs                              8  (0.2%)
+  Services d'Intermédiation Sportive                       5  (0.1%)
+  Analyse de Données Sportives                             4  (0.1%)
+  Autre / Non Classifié                                    4  (0.1%)

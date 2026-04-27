@@ -1,0 +1,50 @@
+======================================================================
+  CLASSIFICATION LOG v3 — CORRECTIONS FROM MANUAL REVIEW
+  Run: 2026-04-25 23:17  |  Records: 4213
+======================================================================
+
+CORRECTIONS APPLIED IN v3 (based on manual review of 651 flagged records):
+
+  1. NEW CATEGORY: Cité Olympique / Infrastructure Nationale
+     'الحي الوطني الرياضي' was misclassified as Salle de Sport.
+     This refers to Tunisia's national sports complex (Cité Sportive),
+     not a standard sports hall. Added as highest-priority category.
+
+  2. FIX: 'التصرف في القاعات الرياضية وإدارتها' → Commerce Sportif
+     Managing/operating sports halls is a commercial activity,
+     not the same as running a sports hall directly.
+
+  3. FIX: 'تجهيز وتهيئة المسابح' → Construction/Infrastructure
+     Swimming pool fitting/installation is construction, not a discipline.
+     Priority of Construction raised above Discipline Sportive.
+
+  4. FIX: 'Confection des articles de golf' → Fabrication/Production
+     Manufacturing golf articles is fabrication, not a sport discipline.
+     Fabrication priority raised above Commerce.
+
+  5. FIX: 'بيع تجهيزات المسابح بالجملة' → Commerce Sportif
+     Wholesale equipment sales belong to Commerce, not Discipline.
+
+  6. ADDED KEYWORDS from flagged records:
+     - Événementiel: 'تنظيم مسابقات الرهان الرياضي', 'التنسيق الدولي'
+     - Espace Loisirs: 'التنشيط الرياضي بالشواطئ', 'الرياضة والترفيه'
+     - Construction: 'تركيب الملاعب', 'صيانة وتسيير المنشآت الرياضية'
+     - Commerce: 'تجارة المواد الموجهة للقطاع الرياضي',
+                 'بيع لوازم الرياضة والملابس الجاهزة'
+
+FINAL RESULTS
+  Category                                            Count       %
+  ──────────────────────────────────────────────────  ──────  ──────
+  Salle de Sport / Centre Sportif                      2001   47.5%
+  Commerce Sportif                                      884   21.0%
+  Association Sportive                                  510   12.1%
+  Discipline Sportive Spécifique                        244    5.8%
+  Espace Loisirs / Tourisme Sportif                     190    4.5%
+  Centre de Formation / Académie                        139    3.3%
+  Fabrication / Production Sportive                      89    2.1%
+  Construction / Infrastructure Sportive                 69    1.6%
+  Événementiel Sportif                                   68    1.6%
+  Cité Olympique / Infrastructure Nationale              11    0.3%
+  Non Sportif                                             8    0.2%
+
+  Flagged for review: 557 (13.2%)

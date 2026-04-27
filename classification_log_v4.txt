@@ -1,0 +1,36 @@
+======================================================================
+  CLASSIFICATION LOG v4 (no API)
+  Run: 2026-04-26 10:11  |  Records: 4213
+======================================================================
+
+PIPELINE
+  Layer 0  Exclusion        : 8
+  Layer 1  Keywords         : 2781
+  Layer 2  Cosine OK        : 867
+  Layer 2  Cosine flagged   : 557
+  Layer 3  Manual           : 0
+  Still flagged             : 557
+
+BOUNDARY RULES
+  Fabrication (P2) = صنع/صناعة/انتاج/confection  [makes product]
+  Commerce    (P5) = بيع/تجارة/vente              [sells product]
+  Rule: صناعة AND بيع → Fabrication wins (P2 < P5)
+
+HOW TO ADD MANUAL CORRECTIONS
+  1. Open classified_v4.xlsx → Flagged_Review sheet
+  2. Fill yellow CORRECTION column with correct category name
+  3. Paste as: 'IDENTIFIANT_UNIQUE': 'Category' in MANUAL_CORRECTIONS dict
+  4. Re-run script
+
+FINAL DISTRIBUTION
+  Salle de Sport / Centre Sportif                       1990  (47.2%)
+  Commerce Sportif                                       859  (20.4%)
+  Association Sportive                                   508  (12.1%)
+  Discipline Sportive Spécifique                         243  (5.8%)
+  Espace Loisirs / Tourisme Sportif                      183  (4.3%)
+  Fabrication / Production Sportive                      138  (3.3%)
+  Centre de Formation / Académie                         135  (3.2%)
+  Construction / Infrastructure Sportive                  68  (1.6%)
+  Événementiel Sportif                                    68  (1.6%)
+  Cité Olympique / Infrastructure Nationale               13  (0.3%)
+  Non Sportif                                              8  (0.2%)

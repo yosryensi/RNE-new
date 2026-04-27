@@ -1,0 +1,120 @@
+{
+  "run_date": "2026-04-25T22:44:31.906446",
+  "total_records": 4213,
+  "category_distribution": {
+    "Salle de Sport / Fitness": 2968,
+    "Association Sportive": 865,
+    "Académie Sportive": 147,
+    "Club Sportif": 127,
+    "Non Sportif": 55,
+    "Fédération Sportive": 35,
+    "École Sportive": 14,
+    "Ministère / Comité National": 2
+  },
+  "method_distribution": {
+    "ML_LOW": 1915,
+    "ML_HIGH": 1571,
+    "RULE": 672,
+    "RULE_EXCLUDE": 55
+  },
+  "needs_review": 1915,
+  "ml_applicable": true,
+  "ml_results": {
+    "cv_f1_mean": 0.923,
+    "cv_f1_std": 0.0187,
+    "train_size": 670,
+    "classes": [
+      "Association Sportive",
+      "Salle de Sport / Fitness",
+      "Club Sportif",
+      "Académie Sportive",
+      "Fédération Sportive",
+      "École Sportive"
+    ],
+    "top_features": [
+      [
+        "نادي",
+        0.018
+      ],
+      [
+        "عية ",
+        0.01411
+      ],
+      [
+        "مع",
+        0.01321
+      ],
+      [
+        "ادي ",
+        0.01304
+      ],
+      [
+        "ناد",
+        0.01264
+      ],
+      [
+        "عية",
+        0.01061
+      ],
+      [
+        "جمعي",
+        0.01051
+      ],
+      [
+        "دي ",
+        0.01038
+      ],
+      [
+        "معية",
+        0.00982
+      ],
+      [
+        "نا",
+        0.00941
+      ],
+      [
+        "تكوي",
+        0.00884
+      ],
+      [
+        "جمع",
+        0.00877
+      ],
+      [
+        "اد",
+        0.00857
+      ],
+      [
+        "معي",
+        0.00856
+      ],
+      [
+        "ية ",
+        0.00836
+      ],
+      [
+        "جم",
+        0.00834
+      ],
+      [
+        " ال",
+        0.00798
+      ],
+      [
+        "وين ",
+        0.00796
+      ],
+      [
+        "تكو",
+        0.00794
+      ],
+      [
+        " جم",
+        0.00787
+      ]
+    ],
+    "ml_high_conf": 1571,
+    "ml_low_conf": 1915
+  },
+  "keyword_signals": {
+    "Fédération Sportive": 

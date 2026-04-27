@@ -1,0 +1,50 @@
+======================================================================
+  CLASSIFICATION LOG v5 — Multilingual NLP
+  Run: 2026-04-26 16:30  |  Records: 4213
+======================================================================
+
+NLP METHODOLOGY
+
+  Model: paraphrase-multilingual-MiniLM-L12-v2
+  Source: Reimers & Gurevych (2019) — Sentence-BERT
+  Language support: 50+ languages including Arabic and French
+  Embedding dimension: 384
+  Classifier: K-Nearest Neighbors (K=7, cosine distance, distance-weighted)
+
+  WHY SENTENCE TRANSFORMERS FOR THIS DATA:
+  - Registry text is bilingual (Arabic + French) in the same field
+  - Short phrases (2-8 words) need semantic understanding, not char matching
+  - Pre-trained multilingual model captures cross-lingual semantic similarity
+    e.g., 'قاعة رياضة' and 'salle de sport' map to nearby embedding vectors
+  - No language-specific preprocessing, stemming, or tokenizers required
+
+  TRAINING STRATEGY (semi-supervised bootstrapping):
+  - Step 1: Domain keyword rules produce high-confidence labels (~66% of data)
+  - Step 2: These labels become the supervised training set for KNN
+  - Step 3: KNN classifies remaining ~34% using semantic similarity
+  - This approach is documented in literature as 'rule-bootstrapped
+    semi-supervised learning' (Hearst, 1992; Agichtein & Gravano, 2000)
+
+  VALIDATION: 5-fold stratified cross-validation on labeled set
+  F1 (weighted): 0.942 ± 0.010
+
+PIPELINE SUMMARY
+  Layer 0  Exclusion        : 8
+  Layer 1  Keywords         : 2787
+  Layer 2  KNN auto         : 1322
+  Layer 2  KNN flagged      : 96
+  Layer 3  Manual           : 0
+  Still flagged             : 96
+
+FINAL DISTRIBUTION
+  Salle de Sport / Centre Sportif                       2114  (50.2%)
+  Commerce Sportif                                       863  (20.5%)
+  Association Sportive                                   595  (14.1%)
+  Discipline Sportive Spécifique                         289  (6.9%)
+  Espace Loisirs / Bien-être                             201  (4.8%)
+  Événementiel / Promotion Sportive                       63  (1.5%)
+  Centre de Formation / Académie                          43  (1.0%)
+  Construction / Infrastructure Sportive                  18  (0.4%)
+  Conseil / Coaching Sportif                              12  (0.3%)
+  Non Sportif                                              8  (0.2%)
+  Fabrication / Production Sportive                        7  (0.2%)

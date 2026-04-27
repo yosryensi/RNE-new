@@ -1,0 +1,87 @@
+======================================================================
+  CLASSIFICATION METHODOLOGY LOG — v2
+  Run: 2026-04-25 22:53  |  Records: 4213
+======================================================================
+
+1. APPROACH RATIONALE
+
+   The initial clustering approach (v1) revealed that character n-gram TF-IDF
+   clustering placed 94.8% of records in a single cluster, indicating that
+   the semantic variation in DETAIL_ACTIVITE_ARABE is better captured through
+   direct keyword matching than unsupervised clustering.
+
+   Analysis of the top-frequency Arabic activity values confirmed that the
+   field contains structured, short descriptive phrases (e.g., 'قاعة رياضة',
+   'بيع لوازم الرياضة') rather than free-form text, making rule-based
+   classification the primary and most reliable method.
+
+2. TAXONOMY (data-driven, derived from frequency analysis)
+
+   Priority 1 | Salle de Sport / Centre Sportif
+             → 2040 records (48.4%)
+   Priority 2 | Commerce Sportif
+             → 877 records (20.8%)
+   Priority 3 | Association Sportive
+             → 505 records (12.0%)
+   Priority 4 | Événementiel Sportif
+             → 68 records (1.6%)
+   Priority 5 | Construction / Infrastructure Sportive
+             → 53 records (1.3%)
+   Priority 6 | Centre de Formation / Académie
+             → 142 records (3.4%)
+   Priority 7 | Espace Loisirs / Tourisme Sportif
+             → 185 records (4.4%)
+   Priority 8 | Discipline Sportive Spécifique
+             → 261 records (6.2%)
+   Priority 9 | Fabrication / Production Sportive
+             → 61 records (1.4%)
+   Non Sportif (excluded)  → 21 records
+
+3. CLASSIFICATION LAYERS
+
+   Layer 0 — Exclusion
+     Non-sport keywords in Arabic and French exclude records before
+     any classification attempt. (21 records excluded)
+
+   Layer 1 — Direct Keyword Matching  [2734 records]
+     Priority-ordered keyword rules applied to DETAIL_ACTIVITE_ARABE (primary)
+     and DETAIL_ACTIVITE_FR (secondary). Arabic phrases matched exactly as
+     they appear in the registry — no stemming or normalization required
+     because the field uses structured registry vocabulary.
+
+   Layer 2 — Cosine Similarity Fallback  [1458 records]
+     Records not matched by keywords are compared against prototype phrases
+     using TF-IDF cosine similarity (character n-grams, 2-4 chars).
+     Confidence threshold: 0.25
+       - Above threshold → classified automatically  (807 records)
+       - Below threshold → flagged for manual review (651 records)
+
+4. RESULTS
+
+   Category                                       Count       %  Method
+   ─────────────────────────────────────────────  ──────  ──────  ──────────
+   Salle de Sport / Centre Sportif                 2040   48.4%  KEYWORD
+   Commerce Sportif                                 877   20.8%  KEYWORD
+   Association Sportive                             505   12.0%  KEYWORD
+   Discipline Sportive Spécifique                   261    6.2%  KEYWORD
+   Espace Loisirs / Tourisme Sportif                185    4.4%  KEYWORD
+   Centre de Formation / Académie                   142    3.4%  COSINE_LOW
+   Événementiel Sportif                              68    1.6%  KEYWORD
+   Fabrication / Production Sportive                 61    1.4%  COSINE_LOW
+   Construction / Infrastructure Sportive            53    1.3%  COSINE_LOW
+   Non Sportif                                       21    0.5%  EXCLUSION
+
+   Records flagged for review:  651 (15.5%)
+
+5. NOTE ON RANDOM FOREST APPLICABILITY
+
+   A Random Forest classifier was evaluated in v1 using rule-labeled records
+   as pseudo-training data (F1 = 0.923). However, given that:
+     (a) Layer 1 keyword matching covers the majority of records with
+         confidence = 1.0 using structured registry vocabulary,
+     (b) The training labels were derived from the same keyword rules,
+         making RF an indirect approximation of the rules themselves,
+   the keyword + cosine similarity pipeline was preferred for v2 as it
+   is more transparent, directly interpretable, and methodologically sound
+   for a thesis context. RF remains documented in v1 as a validation step
+   confirming that the taxonomy is learnable (F1 = 0.923 ± 0.019).
